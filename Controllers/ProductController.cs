@@ -1,0 +1,67 @@
+﻿using aspnet_test321.Models;
+using aspnet_test321.Repositories;
+using Microsoft.AspNetCore.Mvc;
+
+namespace aspnet_test321.Controllers
+{
+    public class ProductController : Controller
+    {
+
+        private readonly ProductRepository _productRepository;
+
+        public ProductController(ProductRepository productRepository)
+        {
+            _productRepository = productRepository;
+        }
+
+        public IActionResult Index()
+        {
+            var products = _productRepository.GetList();
+            return View(products);
+        }
+        public IActionResult Add()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        public IActionResult Add(Product model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+            _productRepository.Add(model);
+            return RedirectToAction("Index");
+        }
+        public IActionResult Update(int id)
+        {
+            var product = _productRepository.GetById(id);
+            return View(product);
+        }
+
+        [HttpPost]
+        public IActionResult Update(Product model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+            _productRepository.Update(model);
+            return RedirectToAction("Index");
+        }
+        public IActionResult Delete(int id)
+        {
+            var product = _productRepository.GetById(id);
+            return View(product);
+        }
+
+        [HttpPost]
+        public IActionResult Delete(Product model)
+        {
+
+            _productRepository.Delete(model.Id);
+            return RedirectToAction("Index");
+        }
+    }
+}
