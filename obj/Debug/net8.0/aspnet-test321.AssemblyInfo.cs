@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("aspnet-test321")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+07677b28edb028431622cf94ed166f945893df34")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c8280d102e570f712499f511d1e30012235e01a0")]
 [assembly: System.Reflection.AssemblyProductAttribute("aspnet-test321")]
 [assembly: System.Reflection.AssemblyTitleAttribute("aspnet-test321")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
