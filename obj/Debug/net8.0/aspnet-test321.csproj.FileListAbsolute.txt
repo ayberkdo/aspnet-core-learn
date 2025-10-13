@@ -169,4 +169,5 @@ D:\Web Projects\aspnet-test321\aspnet-test321\obj\Debug\net8.0\refint\aspnet-tes
 D:\Web Projects\aspnet-test321\aspnet-test321\obj\Debug\net8.0\aspnet-test321.pdb
 D:\Web Projects\aspnet-test321\aspnet-test321\obj\Debug\net8.0\aspnet-test321.genruntimeconfig.cache
 D:\Web Projects\aspnet-test321\aspnet-test321\obj\Debug\net8.0\ref\aspnet-test321.dll
+D:\Web Projects\aspnet-test321\aspnet-test321\bin\Debug\net8.0\AutoMapper.dll
 D:\Web Projects\aspnet-test321\aspnet-test321\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt

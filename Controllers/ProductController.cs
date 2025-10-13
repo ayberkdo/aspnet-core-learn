@@ -1,6 +1,8 @@
 ﻿using aspnet_test321.Models;
 using aspnet_test321.Repositories;
+using aspnet_test321.ViewModels;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace aspnet_test321.Controllers
 {
@@ -8,10 +10,12 @@ namespace aspnet_test321.Controllers
     {
 
         private readonly ProductRepository _productRepository;
+        private readonly CategoryRepository _categoryRepository;
 
-        public ProductController(ProductRepository productRepository)
+        public ProductController(ProductRepository productRepository, CategoryRepository categoryRepository)
         {
             _productRepository = productRepository;
+            _categoryRepository = categoryRepository;
         }
 
         public IActionResult Index()
@@ -21,11 +25,17 @@ namespace aspnet_test321.Controllers
         }
         public IActionResult Add()
         {
+            var categories = _categoryRepository.GetList().Select(x => new SelectListItem()
+            {
+                Text = x.Name,
+                Value = x.Id.ToString()
+            });
+            ViewBag.Categories = categories;
             return View();
         }
 
         [HttpPost]
-        public IActionResult Add(Product model)
+        public IActionResult Add(ProductModel model)
         {
             if (!ModelState.IsValid)
             {
@@ -36,12 +46,19 @@ namespace aspnet_test321.Controllers
         }
         public IActionResult Update(int id)
         {
+
+            var categories = _categoryRepository.GetList().Select(x => new SelectListItem()
+            {
+                Text = x.Name,
+                Value = x.Id.ToString()
+            });
+            ViewBag.Categories = categories;
             var product = _productRepository.GetById(id);
             return View(product);
         }
 
         [HttpPost]
-        public IActionResult Update(Product model)
+        public IActionResult Update(ProductModel model)
         {
             if (!ModelState.IsValid)
             {
@@ -57,7 +74,7 @@ namespace aspnet_test321.Controllers
         }
 
         [HttpPost]
-        public IActionResult Delete(Product model)
+        public IActionResult Delete(ProductModel model)
         {
 
             _productRepository.Delete(model.Id);
